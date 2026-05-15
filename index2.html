@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Exclusive for George Christian</title>
+  <meta name="theme-color" content="#0a0a0f">
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      -webkit-tap-highlight-color:transparent;
+    }
+
+    :root{
+      --primary:#6366f1;
+      --accent:#f43f5e;
+      --glow:#8b5cf6;
+      --bg:#0a0a0f;
+    }
+
+    html, body{
+      height:100%;
+      overflow-x:hidden;
+    }
+
+    body{
+      font-family:'Outfit',sans-serif;
+      background:var(--bg);
+      color:white;
+      position:relative;
+    }
+
+    /* Animated mesh background */
+    .bg-mesh{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      z-index:0;
+      background: 
+        radial-gradient(ellipse 100% 60% at 30% 10%, rgba(99,102,241,0.2) 0%, transparent 50%),
+        radial-gradient(ellipse 80% 50% at 70% 90%, rgba(244,63,94,0.15) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 50%, rgba(139,92,246,0.1) 0%, transparent 50%);
+      animation:bgShift 12s ease-in-out infinite;
+    }
+
+    @keyframes bgShift{
+      0%,100%{transform:scale(1);}
+      50%{transform:scale(1.05);}
+    }
+
+    /* Floating particles */
+    .particles{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      z-index:1;
+      pointer-events:none;
+    }
+
+    .particle{
+      position:absolute;
+      width:4px;
+      height:4px;
+      background:white;
+      border-radius:50%;
+      opacity:0.3;
+      animation:floatUp 8s infinite linear;
+    }
+
+    .particle:nth-child(1){left:10%;animation-delay:0s;animation-duration:6s;}
+    .particle:nth-child(2){left:25%;animation-delay:1s;animation-duration:7s;}
+    .particle:nth-child(3){left:45%;animation-delay:2s;animation-duration:5s;}
+    .particle:nth-child(4){left:70%;animation-delay:3s;animation-duration:8s;}
+    .particle:nth-child(5){left:85%;animation-delay:4s;animation-duration:6s;}
+
+    @keyframes floatUp{
+      0%{transform:translateY(100vh) scale(0);opacity:0;}
+      10%{opacity:0.4;}
+      90%{opacity:0.4;}
+      100%{transform:translateY(-10vh) scale(1);opacity:0;}
+    }
+
+    /* Main wrapper */
+    .wrapper{
+      position:relative;
+      z-index:10;
+      min-height:100vh;
+      padding:24px 20px 40px;
+      display:flex;
+      flex-direction:column;
+    }
+
+    /* Header */
+    .header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:20px;
+    }
+
+    .logo{
+      font-family:'Space Grotesk',sans-serif;
+      font-size:18px;
+      font-weight:700;
+      letter-spacing:-0.5px;
+    }
+
+    .logo span{
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .badge-pill{
+      padding:8px 16px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:50px;
+      font-size:11px;
+      font-weight:500;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      color:rgba(255,255,255,0.6);
+      backdrop-filter:blur(10px);
+    }
+
+    /* Hero text */
+    .hero{
+      text-align:center;
+      margin-bottom:28px;
+    }
+
+    .hero h1{
+      font-family:'Space Grotesk',sans-serif;
+      font-size:clamp(1.8rem, 7vw, 2.4rem);
+      line-height:1.15;
+      font-weight:700;
+      margin-bottom:12px;
+    }
+
+    .hero h1 .name{
+      background:linear-gradient(135deg,#fff 0%, #a5b4fc 100%);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+
+    .hero p{
+      font-size:0.95rem;
+      line-height:1.6;
+      color:rgba(255,255,255,0.55);
+      max-width:320px;
+      margin:0 auto;
+    }
+
+    /* Video section - Mobile optimized */
+    .video-section{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .video-container{
+      position:relative;
+      width:100%;
+      aspect-ratio:9/16;
+      max-height:55vh;
+      margin-bottom:20px;
+    }
+
+    /* Animated gradient border */
+    .video-glow{
+      position:absolute;
+      inset:-2px;
+      background:linear-gradient(180deg, var(--primary), var(--accent), var(--glow), var(--primary));
+      border-radius:24px;
+      animation:gradientFlow 3s linear infinite;
+      z-index:-1;
+    }
+
+    @keyframes gradientFlow{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    .video-card{
+      position:relative;
+      width:100%;
+      height:100%;
+      border-radius:22px;
+      overflow:hidden;
+      background:#000;
+    }
+
+    .video-wrapper{
+      width:100%;
+      height:100%;
+    }
+
+    .video-wrapper video{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    /* Play overlay */
+    .play-overlay{
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:rgba(0,0,0,0.4);
+      cursor:pointer;
+      transition:all 0.3s;
+    }
+
+    .play-btn{
+      width:70px;
+      height:70px;
+      border-radius:50%;
+      background:rgba(255,255,255,0.1);
+      backdrop-filter:blur(20px);
+      border:2px solid rgba(255,255,255,0.3);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition:all 0.3s cubic-bezier(0.175,0.885,0.32,1.275);
+    }
+
+    .play-btn::before{
+      content:'';
+      width:0;
+      height:0;
+      border-style:solid;
+      border-width:12px 0 12px 20px;
+      border-color:transparent transparent transparent white;
+      margin-left:4px;
+    }
+
+    .play-overlay:hover .play-btn{
+      transform:scale(1.1);
+      background:rgba(255,255,255,0.2);
+      box-shadow:0 0 30px rgba(99,102,241,0.4);
+    }
+
+    .video-card.playing .play-overlay{
+      opacity:0;
+      pointer-events:none;
+    }
+
+    /* Video badge */
+    .video-badge{
+      position:absolute;
+      bottom:12px;
+      left:12px;
+      padding:6px 12px;
+      background:rgba(0,0,0,0.7);
+      backdrop-filter:blur(10px);
+      border-radius:8px;
+      font-size:11px;
+      font-weight:500;
+      display:flex;
+      align-items:center;
+      gap:6px;
+    }
+
+    .video-badge::before{
+      content:'';
+      width:6px;
+      height:6px;
+      background:#22c55e;
+      border-radius:50%;
+    }
+
+    /* Reference label */
+    .ref-label{
+      text-align:center;
+      margin-bottom:16px;
+    }
+
+    .ref-label span{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:8px 14px;
+      background:rgba(99,102,241,0.1);
+      border:1px solid rgba(99,102,241,0.2);
+      border-radius:20px;
+      font-size:12px;
+      color:#a5b4fc;
+    }
+
+    /* CTA Buttons */
+    .cta-section{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .btn{
+      display:block;
+      width:100%;
+      padding:18px 24px;
+      border-radius:16px;
+      text-align:center;
+      font-weight:600;
+      font-size:15px;
+      text-decoration:none;
+      transition:all 0.3s cubic-bezier(0.175,0.885,0.32,1.275);
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,var(--primary),var(--glow));
+      color:white;
+      box-shadow:0 8px 24px rgba(99,102,241,0.35);
+    }
+
+    .btn-primary:active{
+      transform:scale(0.98);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      color:white;
+    }
+
+    .btn-secondary:active{
+      background:rgba(255,255,255,0.1);
+    }
+
+    /* Footer note */
+    .footer-note{
+      text-align:center;
+      margin-top:20px;
+      font-size:12px;
+      color:rgba(255,255,255,0.3);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-mesh"></div>
+  
+  <div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <div class="wrapper">
+
+    <header class="header">
+      <div class="logo">Max<span>Studio</span></div>
+      <div class="badge-pill">Exclusive</div>
+    </header>
+
+    <section class="hero">
+      <h1>Hey <span class="name">George Christian</span> 👋</h1>
+      <p>This reference you sent is great — it shows your vision. We can execute this with higher quality: pixel-perfect design, fluid animations, and a mobile experience that truly engages users. <strong>We can make it even better.</strong></p>
+    </section>
+
+    <section class="video-section">
+      <div class="video-container">
+        <div class="video-glow"></div>
+        
+        <div class="video-card" id="videoCard">
+          <div class="video-wrapper">
+            <video id="showcaseVideo" playsinline poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600'%3E%3Crect fill='%230a0a0f' width='400' height='600'/%3E%3Ctext x='50%25' y='50%25' fill='%23333' text-anchor='middle' font-family='sans-serif'%3EVideo Preview%3C/text%3E%3C/svg%3E">
+              <source src="1749648156394978_1080p.mp4" type="video/mp4">
+              Your browser does not support video playback.
+            </video>
+            
+            <div class="play-overlay" id="playOverlay">
+              <div class="play-btn"></div>
+            </div>
+          </div>
+
+          <div class="video-badge">Reference Video</div>
+        </div>
+      </div>
+
+      <div class="ref-label">
+        <span>📹 This is your reference video</span>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <a href="#" class="btn btn-primary">See What We Can Build</a>
+      <a href="#" class="btn btn-secondary">Let's Create Something Better</a>
+    </section>
+
+    <p class="footer-note">Swipe up to explore more possibilities →</p>
+
+  </div>
+
+  <script>
+    const video = document.getElementById('showcaseVideo');
+    const videoCard = document.getElementById('videoCard');
+    const overlay = document.getElementById('playOverlay');
+
+    overlay.addEventListener('click', () => {
+      video.play().catch(e => {
+        alert('Tap the video again to play');
+      });
+      videoCard.classList.add('playing');
+    });
+
+    video.addEventListener('pause', () => {
+      videoCard.classList.remove('playing');
+    });
+
+    video.addEventListener('ended', () => {
+      videoCard.classList.remove('playing');
+    });
+
+    // Handle iOS video play
+    document.addEventListener('touchstart', function() {
+      if (video.paused) {
+        video.play().catch(() => {});
+      }
+    }, {passive: true});
+  </script>
+
+</body>
+</html>

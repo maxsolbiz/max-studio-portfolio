@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Cover Page</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .cover-container {
+      text-align: center;
+      padding: 30px;
+    }
+
+    .title {
+      color: white;
+      font-size: 2rem;
+      margin-bottom: 25px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .video-frame {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+      display: inline-block;
+      background: #000;
+    }
+
+    iframe {
+      display: block;
+      border: none;
+    }
+
+    .subtitle {
+      color: #cbd5e1;
+      margin-top: 20px;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 480px) {
+      .title {
+        font-size: 1.5rem;
+      }
+
+      iframe {
+        width: 90vw;
+        height: 160vw;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cover-container">
+    <div class="title">Featured Video Reel</div>
+
+    <div class="video-frame">
+      <iframe 
+        src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1749648156394978%2F&show_text=false&width=267&t=0"
+        width="267"
+        height="476"
+        scrolling="no"
+        frameborder="0"
+        allowfullscreen="true"
+        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+      </iframe>
+    </div>
+
+    <div class="subtitle">
+      Watch our latest featured content
+    </div>
+  </div>
+
+</body>
+</html>
